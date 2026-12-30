@@ -21,6 +21,7 @@ After=multi-user.target
 
 [Service]
 Type=simple
+Nice=-10
 ExecStart=/usr/bin/python3 /usr/local/bin/ds360_driver.py
 Restart=always
 RestartSec=3
@@ -31,7 +32,8 @@ EOF
 
 echo "🔄 Reloading systemd units and firing up the service..."
 sudo systemctl daemon-reload
-sudo systemctl enable --now pccooler-display.service
+sudo systemctl enable pccooler-display.service
+sudo systemctl restart pccooler-display.service
 
 echo ""
 echo "🎉 Boom! Installed & running like a charm!"
